@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <h1>Dashboard</h1>
+    <p>Welcome to your dashboard!</p>
+
+    <h2>Manage Blocked Devices</h2>
+    <form action="network_manager.pl" method="POST">
+      <input type="hidden" name="action" value="block_device" />
+      <label for="device_ip">Device IP to Block:</label>
+      <input type="text" id="device_ip" name="device_ip" required />
+      <input type="submit" value="Block Device" />
+    </form>
+
+    <h3>Blocked Devices List</h3>
+    <ul id="blocked_devices_list">
+      <!-- This will be populated by Perl on load -->
+      <script>
+        document.addEventListener("DOMContentLoaded", function () {
+          fetch("network_manager.pl?action=view_blocked_devices")
+            .then((response) => response.text())
+            .then((data) => {
+              document.getElementById("blocked_devices_list").innerHTML = data;
+            });
+        });
+      </script>
+    </ul>
+
+    <h2>Scan Network</h2>
+    <form action="network_manager.pl" method="POST">
+      <input type="hidden" name="action" value="scan_network" />
+      <label for="subnet">Enter Subnet (e.g., 192.168.1):</label>
+      <input type="text" id="subnet" name="subnet" required />
+      <label for="duration">Duration (seconds):</label>
+      <input type="number" id="duration" name="duration" required />
+      <input type="submit" value="Scan Network" />
+    </form>
+  </body>
+</html>

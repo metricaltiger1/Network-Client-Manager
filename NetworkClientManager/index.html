@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Network Client Manager</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Network Client Manager</h1>
+    </header>
+
+    <main>
+      <section>
+        <h2>Sign Up</h2>
+        <form action="signup.pl" method="post">
+          <label for="username">Username:</label>
+          <input type="text" id="username" name="username" required />
+
+          <label for="password">Password:</label>
+          <input type="password" id="password" name="password" required />
+
+          <button type="submit">Sign Up</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Login</h2>
+        <form action="login.pl" method="post">
+          <label for="login_username">Username:</label>
+          <input
+            type="text"
+            id="login_username"
+            name="login_username"
+            required
+          />
+
+          <label for="login_password">Password:</label>
+          <input
+            type="password"
+            id="login_password"
+            name="login_password"
+            required
+          />
+
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Scan Network</h2>
+        <form action="scanner.pl" method="post">
+          <label for="subnet">Subnet:</label>
+          <input
+            type="text"
+            id="subnet"
+            name="subnet"
+            placeholder="192.168.1"
+            required
+          />
+
+          <label for="duration">Scan Duration (seconds):</label>
+          <input type="number" id="duration" name="duration" min="1" required />
+
+          <button type="submit">Scan</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Block Device</h2>
+        <form action="access_control.pl" method="post">
+          <label for="device">Device IP:</label>
+          <input
+            type="text"
+            id="device"
+            name="device"
+            placeholder="192.168.1.100"
+            required
+          />
+
+          <label for="method">Method:</label>
+          <select id="method" name="method" required>
+            <option value="machine">Machine</option>
+            <option value="router">Router</option>
+            <option value="mobile">Mobile Hotspot</option>
+          </select>
+
+          <button type="submit">Block Device</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Unblock Device</h2>
+        <form action="access_control.pl" method="post">
+          <label for="unblock_device">Device IP:</label>
+          <input
+            type="text"
+            id="unblock_device"
+            name="unblock_device"
+            placeholder="192.168.1.100"
+            required
+          />
+
+          <label for="unblock_method">Method:</label>
+          <select id="unblock_method" name="unblock_method" required>
+            <option value="machine">Machine</option>
+            <option value="router">Router</option>
+            <option value="mobile">Mobile Hotspot</option>
+          </select>
+
+          <button type="submit">Unblock Device</button>
+        </form>
+      </section>
+
+      <section>
+        <h2>Blocked Devices</h2>
+        <form action="view_blocked_devices.pl" method="post">
+          <button type="submit">View Blocked Devices</button>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

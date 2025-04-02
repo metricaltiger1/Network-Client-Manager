@@ -1,0 +1,5 @@
+User: Chris Okumu
+Favourite Numbers: 5, 2, 10
+Sum of numbers: 17
+Hi Chris Okumu, you interactively logged on: Tue Oct 22 14:13:08 2024
+-------------------------
